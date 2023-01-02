@@ -29,7 +29,8 @@ SELECT SUM(sisa_pemasukan) AS jumlah_income_saatini, COUNT(id) AS jml_data_in FR
 -- CREATE VIEW PENGELUARAN
 CREATE VIEW overview_pengeluaran 
 AS
-SELECT SUM(jml_pengeluaran) AS jml_pengeluaran, COUNT(id) AS jml_data_out FROM tbl_data_pengeluaran WHERE status_pengeluaran = "Done";
+SELECT SUM(jml_pengeluaran) AS jml_pengeluaran, COUNT(id) AS jml_data_out 
+FROM tbl_data_pengeluaran WHERE status_pengeluaran = "Done";
 
 -- VIEW LIST DATA PEMASUKAN
 CREATE VIEW list_data_pemasukan 
@@ -40,7 +41,9 @@ FROM tbl_data_pemasukan;
 -- VIEW LIST DATA PENGELUARAN
 CREATE VIEW list_data_pengeluaran 
 AS
-SELECT tbl_data_pengeluaran.kode_pengeluaran, tbl_data_pengeluaran.jml_pengeluaran, tbl_data_pengeluaran.status_pengeluaran, tbl_data_pengeluaran.deskripsi_pengeluaran, tbl_data_pengeluaran.kategori_pengeluaran, tbl_data_pemasukan.deskripsi_pemasukan
+SELECT tbl_data_pengeluaran.kode_pengeluaran, tbl_data_pengeluaran.jml_pengeluaran, 
+tbl_data_pengeluaran.status_pengeluaran, tbl_data_pengeluaran.deskripsi_pengeluaran, 
+tbl_data_pengeluaran.kategori_pengeluaran, tbl_data_pemasukan.deskripsi_pemasukan
 FROM tbl_data_pengeluaran 
 JOIN tbl_data_pemasukan ON tbl_data_pemasukan.kode_pemasukan=tbl_data_pengeluaran.kode_pemasukan 
 WHERE tbl_data_pengeluaran.status_pengeluaran = "Done";
